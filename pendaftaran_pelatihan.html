@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Pendaftaran Pelatihan - SMK Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { box-sizing: border-box; }
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    .fade-in { animation: fadeIn 0.6s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity:1; transform: translateY(0);} }
+    .slide-in { animation: slideIn 0.8s ease-out; }
+    @keyframes slideIn { from { opacity:0; transform: translateX(-30px);} to { opacity:1; transform: translateX(0);} }
+  </style>
+</head>
+<body class="h-full bg-gray-50 font-sans">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-indigo-600">🎓 SMK Digital</h1>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-4">
+            <a href="#home" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</a>
+            <a href="#daftar" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Pendaftaran</a>
+            <a href="#peserta" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Daftar Peserta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="min-h-full">
+    <!-- Home -->
+    <section id="home" class="page-section gradient-bg text-white py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">Pelatihan Pemrograman Dasar <span class="block text-yellow-300">untuk Guru SMK</span></h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">Tingkatkan kompetensi digital Anda dengan pelatihan pemrograman yang dirancang khusus untuk pendidik SMK. Dapatkan sertifikat resmi dan materi pembelajaran terkini.</p>
+        <div class="grid md:grid-cols-3 gap-6 mb-10 max-w-4xl mx-auto">
+          <div class="bg-white bg-opacity-20 rounded-lg p-6 backdrop-blur-sm"><div class="text-3xl mb-3">📅</div><h3 class="font-semibold mb-2">Jadwal Fleksibel</h3><p class="text-sm">15-20 Januari 2024</p></div>
+          <div class="bg-white bg-opacity-20 rounded-lg p-6 backdrop-blur-sm"><div class="text-3xl mb-3">💻</div><h3 class="font-semibold mb-2">Online & Offline</h3><p class="text-sm">Pilih metode sesuai kebutuhan</p></div>
+          <div class="bg-white bg-opacity-20 rounded-lg p-6 backdrop-blur-sm"><div class="text-3xl mb-3">🏆</div><h3 class="font-semibold mb-2">Sertifikat Resmi</h3><p class="text-sm">Diakui Kemendikbud</p></div>
+        </div>
+        <button onclick="showSection('daftar')" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-4 px-8 rounded-full text-lg transition-all transform hover:scale-105 shadow-lg">🚀 Daftar Sekarang</button>
+      </div>
+    </section>
+
+    <!-- Registrasi -->
+    <section id="daftar" class="page-section hidden py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 slide-in">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">📝 Formulir Pendaftaran</h2>
+          <p class="text-lg text-gray-600">Lengkapi data diri Anda untuk mengikuti pelatihan</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-2xl p-8 card-shadow">
+          <form id="registrationForm" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap *</label>
+                <input type="text" id="namaLengkap" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="Masukkan nama lengkap">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">NIK / NIP / NISN *</label>
+                <input type="text" id="nik" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="Masukkan NIK/NIP/NISN">
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Email Aktif *</label>
+                <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="contoh@email.com">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor WhatsApp *</label>
+                <input type="tel" id="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="08xxxxxxxxxx">
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Asal Sekolah / Instansi *</label>
+                <input type="text" id="asalSekolah" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="Nama sekolah/instansi">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Jurusan / Bidang Keahlian *</label>
+                <input type="text" id="jurusan" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="Contoh: Teknik Komputer Jaringan">
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Jenis Pelatihan *</label>
+                <select id="jenisLatihan" required class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                  <option value="">Pilih jenis pelatihan</option>
+                  <option value="Pemrograman Dasar">Pemrograman Dasar</option>
+                  <option value="Desain Web">Desain Web</option>
+                  <option value="Jaringan Komputer">Jaringan Komputer</option>
+                  <option value="Database Management">Database Management</option>
+                  <option value="Mobile App Development">Mobile App Development</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Metode Pelatihan *</label>
+                <select id="metodeLatihan" required class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                  <option value="">Pilih metode</option>
+                  <option value="Online">Online (Zoom/Google Meet)</option>
+                  <option value="Offline">Offline (Tatap Muka)</option>
+                  <option value="Hybrid">Hybrid (Online + Offline)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="flex items-center space-x-3">
+                <input type="checkbox" id="persetujuan" required class="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                <span class="text-sm text-gray-700">Saya menyetujui <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold">ketentuan pendaftaran</a> dan bersedia mengikuti seluruh rangkaian pelatihan.</span>
+              </label>
+            </div>
+
+            <div class="pt-6">
+              <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg">✅ Kirim Pendaftaran</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Konfirmasi -->
+    <section id="konfirmasi" class="page-section hidden py-16 bg-green-50">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 card-shadow fade-in">
+          <div class="text-6xl mb-6">🎉</div>
+          <h2 class="text-3xl font-bold text-green-600 mb-4">Pendaftaran Berhasil!</h2>
+          <p class="text-lg text-gray-700 mb-6">Terima kasih, pendaftaran Anda telah kami terima. Silakan tunggu konfirmasi dari panitia melalui WhatsApp atau email dalam 1x24 jam.</p>
+          <div class="space-y-3">
+            <button onclick="showSection('home')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg">🏠 Kembali ke Beranda</button>
+            <button onclick="showSection('peserta')" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg">👥 Lihat Daftar Peserta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peserta -->
+    <section id="peserta" class="page-section hidden py-16 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">👥 Daftar Peserta Terdaftar</h2>
+          <p class="text-lg text-gray-600">Total peserta yang telah mendaftar</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden card-shadow">
+          <div class="p-6 bg-indigo-600 text-white">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+              <h3 class="text-xl font-semibold mb-4 md:mb-0">Peserta Pelatihan</h3>
+              <div class="flex space-x-4">
+                <input type="text" id="searchInput" placeholder="Cari nama peserta..." class="px-4 py-2 rounded-lg text-gray-900 border-0 focus:ring-2 focus:ring-yellow-400">
+                <select id="filterLatihan" class="px-4 py-2 rounded-lg text-gray-900 border-0 focus:ring-2 focus:ring-yellow-400">
+                  <option value="">Semua Pelatihan</option>
+                  <option value="Pemrograman Dasar">Pemrograman Dasar</option>
+                  <option value="Desain Web">Desain Web</option>
+                  <option value="Jaringan Komputer">Jaringan Komputer</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-100">
+                <tr>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">No</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Nama</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Instansi</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Pelatihan</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Metode</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Status</th>
+                </tr>
+              </thead>
+              <tbody id="participantsList" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+
+          <div class="p-6 bg-gray-50 text-center">
+            <p class="text-sm text-gray-600">Total Peserta: <span id="totalPeserta" class="font-semibold">0</span></p>
+          </div>
+        </div>
+
+        <div class="text-center mt-8">
+          <button onclick="showSection('home')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg">🏠 Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div><h3 class="text-xl font-bold mb-4">🎓 SMK Digital</h3><p class="text-gray-400">Platform pelatihan digital untuk meningkatkan kompetensi guru SMK di era teknologi.</p></div>
+        <div><h4 class="font-semibold mb-4">Kontak</h4><div class="space-y-2 text-gray-400"><p>📧 info@smkdigital.id</p><p>📱 +62 812-3456-7890</p><p>📍 Jakarta, Indonesia</p></div></div>
+        <div><h4 class="font-semibold mb-4">Pelatihan</h4><div class="space-y-2 text-gray-400"><p>• Pemrograman Dasar</p><p>• Desain Web</p><p>• Jaringan Komputer</p><p>• Database Management</p></div></div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400"><p>&copy; 2024 SMK Digital. Semua hak dilindungi.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    // ============ PENTING ============
+    // Ganti nilai ini dengan URL Web App yang didapat setelah deploy Google Apps Script.
+    // Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzuM0d6Kbuqx5C5zd_nfN4RA77FQ-XMK5gemVIvgL3YxJr5i8cIAhoKJyVbM3-447oiVw/exec";
+
+    // Lokal cache sementara peserta (agar UI responsif sebelum data dari server datang)
+    let participants = [];
+
+    // Navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(sectionId).classList.remove('hidden');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('text-indigo-600','font-semibold');
+        link.classList.add('text-gray-700');
+      });
+      window.scrollTo(0,0);
+      if (sectionId === 'peserta') {
+        loadParticipantsFromServer();
+      }
+    }
+
+    // Submit form -> kirim ke Google Apps Script
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = {
+        nama: document.getElementById('namaLengkap').value.trim(),
+        nik: document.getElementById('nik').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim(),
+        asalSekolah: document.getElementById('asalSekolah').value.trim(),
+        jurusan: document.getElementById('jurusan').value.trim(),
+        jenisLatihan: document.getElementById('jenisLatihan').value,
+        metodeLatihan: document.getElementById('metodeLatihan').value
+      };
+
+      // Validasi sederhana di client
+      for (const k in formData) {
+        if (!formData[k]) {
+          alert("Mohon lengkapi field: " + k);
+          return;
+        }
+      }
+
+      // Tampilkan loading sederhana (bisa ditingkatkan)
+      const submitBtn = this.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+
+      // Kirim data ke Apps Script
+      // NOTE: untuk POST, jika terjebak CORS, gunakan mode: 'no-cors' -> response tidak dapat dibaca
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        // jika setelah deploy kamu menghadapi masalah CORS, ganti mode ke 'no-cors'
+        // mode: "no-cors",
+        body: JSON.stringify(formData)
+      })
+      .then(response => {
+        // Jika server merespon dengan JSON (doPost memberi JSON), parse
+        // Jika response opaque (no-cors), response.ok mungkin false/opaque. Tetap lanjutkan UX.
+        return response.json().catch(()=>({status:'unknown'}));
+      })
+      .then(resJson => {
+        // Jika duplicate, beri tahu; jika success -> update UI
+        if (resJson && resJson.status === 'duplicate') {
+          alert("Pendaftaran terdeteksi duplikat: " + (resJson.message || ""));
+        }
+        // Tambahkan juga ke list lokal agar terlihat langsung
+        participants.push({
+          Nama: formData.nama,
+          Instansi: formData.asalSekolah,
+          Pelatihan: formData.jenisLatihan,
+          Metode: formData.metodeLatihan,
+          Status: "Terdaftar"
+        });
+        this.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = "✅ Kirim Pendaftaran";
+        showSection('konfirmasi');
+      })
+      .catch(err => {
+        console.error(err);
+        // Jika error CORS atau jaringan, tetap fallback: simpan lokal & tampil konfirmasi
+        participants.push({
+          Nama: formData.nama,
+          Instansi: formData.asalSekolah,
+          Pelatihan: formData.jenisLatihan,
+          Metode: formData.metodeLatihan,
+          Status: "Terdaftar (tersimpan lokal jika gagal kirim)"
+        });
+        this.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = "✅ Kirim Pendaftaran";
+        showSection('konfirmasi');
+      });
+    });
+
+    // Load peserta dari server (Apps Script doGet)
+    function loadParticipantsFromServer() {
+      if (!WEB_APP_URL || WEB_APP_URL.includes("GANTI_DENGAN_URL_WEB_APP_KAMU")) {
+        // jika belum diisi, tampilkan peserta lokal
+        displayParticipants(participants);
+        return;
+      }
+      fetch(WEB_APP_URL)
+        .then(res => res.json())
+        .then(obj => {
+          if (obj && obj.status === 'success' && Array.isArray(obj.data)) {
+            // Map data dari sheet ke format UI
+            participants = obj.data.map(item => {
+              return {
+                Nama: item["Nama Lengkap"] || item["Nama"] || item["nama"] || "",
+                Instansi: item["Asal Sekolah"] || item["Instansi"] || item["asalSekolah"] || "",
+                Pelatihan: item["Jenis Pelatihan"] || item["Pelatihan"] || item["jenisPelatihan"] || "",
+                Metode: item["Metode"] || item["Metode Pelatihan"] || item["metodeLatihan"] || "",
+                Status: item["Status"] || "Terdaftar"
+              };
+            });
+            displayParticipants(participants);
+          } else {
+            // jika kosong atau error, gunakan cache lokal
+            displayParticipants(participants);
+          }
+        })
+        .catch(err => {
+          console.error("Gagal memuat peserta dari server:", err);
+          displayParticipants(participants);
+        });
+    }
+
+    // Tampilkan participants di tabel
+    function displayParticipants(list) {
+      const tbody = document.getElementById('participantsList');
+      tbody.innerHTML = "";
+      const searchTerm = (document.getElementById('searchInput').value || "").toLowerCase();
+      const filterVal = document.getElementById('filterLatihan').value || "";
+
+      const filtered = list.filter(p => {
+        const matchesSearch = (p.Nama || "").toLowerCase().includes(searchTerm) || (p.Instansi || "").toLowerCase().includes(searchTerm);
+        const matchesFilter = !filterVal || (p.Pelatihan || "") === filterVal;
+        return matchesSearch && matchesFilter;
+      });
+
+      filtered.forEach((p, i) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-gray-50 transition-colors';
+        tr.innerHTML = `
+          <td class="px-6 py-4 text-sm text-gray-900">${i+1}</td>
+          <td class="px-6 py-4 text-sm font-medium text-gray-900">${escapeHtml(p.Nama)}</td>
+          <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(p.Instansi)}</td>
+          <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(p.Pelatihan)}</td>
+          <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(p.Metode)}</td>
+          <td class="px-6 py-4"><span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">${escapeHtml(p.Status)}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('totalPeserta').textContent = filtered.length;
+    }
+
+    // Helpers
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; });
+    }
+
+    // Event listeners for search/filter
+    document.getElementById('searchInput').addEventListener('input', () => displayParticipants(participants));
+    document.getElementById('filterLatihan').addEventListener('change', () => displayParticipants(participants));
+
+    // Nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href').substring(1);
+        showSection(target);
+      });
+    });
+
+    // Inisialisasi halaman
+    showSection('home');
+
+    // Jika ingin segera muat daftar peserta saat membuka halaman peserta, uncomment:
+    // loadParticipantsFromServer();
+  </script>
+</body>
+</html>
